@@ -18,6 +18,7 @@ add_library(translator_core STATIC
     include/PostfixConverter.hpp
     include/Evaluator.hpp
     include/Translator.hpp
+    include/Errors.hpp
 )
 target_include_directories(translator_core PUBLIC include)
 
