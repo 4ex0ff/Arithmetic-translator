@@ -11,6 +11,8 @@ add_library(translator_core STATIC
     src/PostfixConverter.cpp
     src/Evaluator.cpp
     src/Translator.cpp
+    include/vector.hpp
+    include/stack.hpp
     include/TokenType.hpp
     include/Token.hpp
     include/LexicalAnalyzer.hpp

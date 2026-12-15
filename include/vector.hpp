@@ -241,7 +241,7 @@ public:
 		sz--;
 	}
 
-	void swap(Vector& v) {
+	void swap(Vector& v) noexcept {
 		std::swap(this->data, v.data);
 		std::swap(this->sz, v.sz);
 		std::swap(this->cap, v.cap);
