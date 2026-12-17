@@ -126,3 +126,45 @@ TEST(PostfixConverter, complex_expression) {
 	EXPECT_EQ(rpn[5].type, TokenType::MULTIPLY);
 	EXPECT_EQ(rpn[6].type, TokenType::PLUS);
 }
+
+TEST(PostfixConverter, power_simple) {
+	PostfixConverter converter;
+
+	// 2 ^ 3
+	auto tokens = make_tokens({
+		Token{ TokenType::NUMBER, "2", 2.0, 0 },
+		Token{ TokenType::POW, "^", 0.0, 1 },
+		Token{ TokenType::NUMBER, "3", 3.0, 2 },
+	});
+
+	auto rpn = converter.toPostfix(tokens);
+
+	ASSERT_EQ(rpn.size(), 3);
+	EXPECT_EQ(rpn[0].type, TokenType::NUMBER);
+	EXPECT_EQ(rpn[1].type, TokenType::NUMBER);
+	EXPECT_EQ(rpn[2].type, TokenType::POW);
+}
+
+TEST(PostfixConverter, power_right_associativity) {
+	PostfixConverter converter;
+
+	// (2 ^ 3) ^ 2
+	auto tokens = make_tokens({
+		Token{ TokenType::LEFT_PAREN, "(", 0.0, 0 },
+		Token{ TokenType::NUMBER, "2", 2.0, 1 },
+		Token{ TokenType::POW, "^", 0.0, 2 },
+		Token{ TokenType::NUMBER, "3", 3.0, 3 },
+		Token{ TokenType::RIGHT_PAREN, ")", 0.0, 4 },
+		Token{ TokenType::POW, "^", 0.0, 5 },
+		Token{ TokenType::NUMBER, "2", 2.0, 6 },
+	});
+
+	auto rpn = converter.toPostfix(tokens);
+
+	ASSERT_EQ(rpn.size(), 5);
+	EXPECT_EQ(rpn[0].type, TokenType::NUMBER);
+	EXPECT_EQ(rpn[1].type, TokenType::NUMBER);
+	EXPECT_EQ(rpn[2].type, TokenType::POW);
+	EXPECT_EQ(rpn[3].type, TokenType::NUMBER);
+	EXPECT_EQ(rpn[4].type, TokenType::POW);
+}

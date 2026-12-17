@@ -33,7 +33,7 @@ SymbolClass classifyChar(char ch) {
 		return SymbolClass::DIGIT;
 	case '.':
 		return SymbolClass::DOT;
-	case '+': case '-': case '*': case '/':
+	case '+': case '-': case '*': case '/': case '^':
 		return SymbolClass::OPERATOR;
 	case '(':
 		return SymbolClass::LPAREN;
@@ -92,6 +92,7 @@ Vector<Token> LexicalAnalyzer::tokenize(const std::string& expression) {
 				case '-': type = TokenType::MINUS; break;
 				case '*': type = TokenType::MULTIPLY; break;
 				case '/': type = TokenType::DIVIDE; break;
+				case '^': type = TokenType::POW; break;
 				}
 				tokens.push_back(Token{ type, std::string(1, ch), 0.0, i });
 				++i;

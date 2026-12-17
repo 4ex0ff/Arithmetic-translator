@@ -94,3 +94,31 @@ TEST(Evaluator, complex_expression) {
 
 	EXPECT_DOUBLE_EQ(evaluator.evaluate(tokens), 48.4);
 }
+
+TEST(Evaluator, power_simple) {
+	Evaluator evaluator;
+
+	// 2 ^ 3
+	auto tokens = make_tokens({
+		Token{ TokenType::NUMBER, "2", 2.0, 0 },
+		Token{ TokenType::NUMBER, "3", 3.0, 1 },
+		Token{ TokenType::POW, "^", 0.0, 2 },
+	});
+
+	EXPECT_DOUBLE_EQ(evaluator.evaluate(tokens), 8.0);
+}
+
+TEST(Evaluator, power_right_associativity) {
+	Evaluator evaluator;
+
+	// 2 ^ 3 ^ 2
+	auto tokens = make_tokens({
+		Token{ TokenType::NUMBER, "2", 2.0, 0 },
+		Token{ TokenType::NUMBER, "3", 3.0, 1 },
+		Token{ TokenType::NUMBER, "2", 2.0, 2 },
+		Token{ TokenType::POW, "^", 0.0, 3 },
+		Token{ TokenType::POW, "^", 0.0, 4 },
+	});
+
+	EXPECT_DOUBLE_EQ(evaluator.evaluate(tokens), 512.0);
+}

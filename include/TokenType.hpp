@@ -12,6 +12,7 @@ enum class TokenType {
 	DIVIDE,
 	LEFT_PAREN,
 	RIGHT_PAREN,
+	POW,
 	END
 };
 
@@ -31,7 +32,8 @@ inline TokenClass classify(TokenType type) {
 	case TokenType::PLUS:
 	case TokenType::MINUS:
 	case TokenType::MULTIPLY:
-	case TokenType::DIVIDE:      return TokenClass::OPERATOR;
+	case TokenType::DIVIDE:
+	case TokenType::POW:         return TokenClass::OPERATOR;
 	case TokenType::LEFT_PAREN:  return TokenClass::LEFT_PAREN;
 	case TokenType::RIGHT_PAREN: return TokenClass::RIGHT_PAREN;
 	case TokenType::END:         return TokenClass::END;
@@ -59,6 +61,7 @@ inline bool isOperator(TokenType type) {
 	case TokenType::MINUS:
 	case TokenType::MULTIPLY:
 	case TokenType::DIVIDE:
+	case TokenType::POW:
 		return true;
 	default:
 		return false;
@@ -74,6 +77,8 @@ inline OperatorInfo getOperatorInfo(TokenType type) {
 	case TokenType::MULTIPLY:
 	case TokenType::DIVIDE:
 		return OperatorInfo{ 2, 2, Associativity::LEFT };
+	case TokenType::POW:
+		return OperatorInfo{ 3, 2, Associativity::RIGHT };
 	default:
 		return OperatorInfo{ 0, 0, Associativity::LEFT };
 	}

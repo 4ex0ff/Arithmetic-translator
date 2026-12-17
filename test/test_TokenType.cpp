@@ -62,3 +62,18 @@ TEST(TokenType, multiply_and_divide_have_priority_two) {
 	EXPECT_EQ(divInfo.arity, 2);
 	EXPECT_EQ(divInfo.associativity, Associativity::LEFT);
 }
+
+TEST(TokenType, pow_has_priority_three_and_right_associativity) {
+	auto powInfo = getOperatorInfo(TokenType::POW);
+	EXPECT_EQ(powInfo.priority, 3);
+	EXPECT_EQ(powInfo.arity, 2);
+	EXPECT_EQ(powInfo.associativity, Associativity::RIGHT);
+}
+
+TEST(TokenType, is_operator_true_for_pow) {
+	EXPECT_TRUE(isOperator(TokenType::POW));
+}
+
+TEST(TokenType, classify_pow_is_operator) {
+	EXPECT_EQ(classify(TokenType::POW), TokenClass::OPERATOR);
+}

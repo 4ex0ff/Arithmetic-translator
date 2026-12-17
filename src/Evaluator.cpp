@@ -12,7 +12,7 @@ double Evaluator::evaluate(const Vector<Token>& postfixTokens) {
 		if (token.type == TokenType::NUMBER) {
 			values.push(token.numericValue);
 		}
-		else if (token.type == TokenType::PLUS || token.type == TokenType::MINUS || token.type == TokenType::MULTIPLY || token.type == TokenType::DIVIDE) {
+		else if (token.type == TokenType::PLUS || token.type == TokenType::MINUS || token.type == TokenType::MULTIPLY || token.type == TokenType::DIVIDE || token.type == TokenType::POW) {
 			if (values.size() < 2) {
 				throw EvaluationError("Insufficient operands for operation");
 			}
@@ -38,6 +38,9 @@ double Evaluator::evaluate(const Vector<Token>& postfixTokens) {
 					throw EvaluationError("Division by zero");
 				}
 				result = lhs / rhs;
+				break;
+			case TokenType::POW:
+				result = std::pow(lhs, rhs);
 				break;
 			default:
 				break;

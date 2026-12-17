@@ -96,3 +96,18 @@ TEST(LexicalAnalyzer, rejects_trailing_dot) {
 	LexicalAnalyzer lexer;
 	EXPECT_THROW(lexer.tokenize("5."), LexicalError);
 }
+
+TEST(LexicalAnalyzer, tokenizes_power_operator) {
+	LexicalAnalyzer lexer;
+	auto tokens = lexer.tokenize("2 ^ 3");
+
+	ASSERT_EQ(tokens.size(), 3);
+	EXPECT_EQ(tokens[0].type, TokenType::NUMBER);
+	EXPECT_EQ(tokens[0].pos, 0);
+
+	EXPECT_EQ(tokens[1].type, TokenType::POW);
+	EXPECT_EQ(tokens[1].pos, 2);
+
+	EXPECT_EQ(tokens[2].type, TokenType::NUMBER);
+	EXPECT_EQ(tokens[2].pos, 4);
+}

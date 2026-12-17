@@ -37,3 +37,11 @@ TEST(Pipeline, nested_parentheses) {
 TEST(Pipeline, single_number) {
 	EXPECT_DOUBLE_EQ(evaluate_full_pipeline("42"), 42.0);
 }
+
+TEST(Pipeline, power_expression) {
+	EXPECT_DOUBLE_EQ(evaluate_full_pipeline("2 ^ 3"), 8.0);
+}
+
+TEST(Pipeline, power_right_associativity) {
+	EXPECT_DOUBLE_EQ(evaluate_full_pipeline("2 ^ 2 ^ 2"), 16.0);
+}

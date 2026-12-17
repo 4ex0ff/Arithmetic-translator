@@ -123,3 +123,33 @@ TEST(SyntaxAnalyzer, rejects_trailing_operator) {
 
 	EXPECT_THROW(analyzer.validate(tokens), SyntaxError);
 }
+
+TEST(SyntaxAnalyzer, valid_power_expression) {
+	SyntaxAnalyzer analyzer;
+
+	// 2 ^ 3
+	auto tokens = make_tokens({
+		Token{ TokenType::NUMBER, "2", 2.0, 0 },
+		Token{ TokenType::POW, "^", 0.0, 1 },
+		Token{ TokenType::NUMBER, "3", 3.0, 2 },
+	});
+
+	ASSERT_NO_THROW(analyzer.validate(tokens));
+}
+
+TEST(SyntaxAnalyzer, valid_nested_power_expression) {
+	SyntaxAnalyzer analyzer;
+
+	// (2 ^ 3) ^ 2
+	auto tokens = make_tokens({
+		Token{ TokenType::LEFT_PAREN, "(", 0.0, 0 },
+		Token{ TokenType::NUMBER, "2", 2.0, 1 },
+		Token{ TokenType::POW, "^", 0.0, 2 },
+		Token{ TokenType::NUMBER, "3", 3.0, 3 },
+		Token{ TokenType::RIGHT_PAREN, ")", 0.0, 4 },
+		Token{ TokenType::POW, "^", 0.0, 5 },
+		Token{ TokenType::NUMBER, "2", 2.0, 6 },
+	});
+
+	ASSERT_NO_THROW(analyzer.validate(tokens));
+}
