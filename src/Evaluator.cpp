@@ -14,7 +14,7 @@ double Evaluator::evaluate(const Vector<Token>& postfixTokens) {
 		}
 		else if (token.type == TokenType::PLUS || token.type == TokenType::MINUS || token.type == TokenType::MULTIPLY || token.type == TokenType::DIVIDE) {
 			if (values.size() < 2) {
-				throw EvaluationError("Недостаточно операндов для операции");
+				throw EvaluationError("Insufficient operands for operation");
 			}
 
 			double rhs = values.top();
@@ -35,7 +35,7 @@ double Evaluator::evaluate(const Vector<Token>& postfixTokens) {
 				break;
 			case TokenType::DIVIDE:
 				if (std::abs(rhs) < 1e-12) {
-					throw EvaluationError("Деление на ноль");
+					throw EvaluationError("Division by zero");
 				}
 				result = lhs / rhs;
 				break;
@@ -47,7 +47,7 @@ double Evaluator::evaluate(const Vector<Token>& postfixTokens) {
 	}
 
 	if (values.size() != 1) {
-		throw EvaluationError("Некорректное выражение: стек содержит не одно значение");
+		throw EvaluationError("Invalid expression: stack does not contain exactly one value");
 	}
 
 	return values.top();

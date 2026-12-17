@@ -14,7 +14,7 @@ namespace {
 
 void SyntaxAnalyzer::validate(const Vector<Token>& tokens) {
 	if (tokens.size() == 0) {
-		throw SyntaxError("Пустой поток токенов");
+		throw SyntaxError("Empty token stream");
 	}
 
 	State state = State::START;
@@ -35,7 +35,7 @@ void SyntaxAnalyzer::validate(const Vector<Token>& tokens) {
 				state = State::AFTER_LEFT_PAREN;
 				break;
 			default:
-				throw SyntaxError("Ожидался операнд или '(' в позиции " + std::to_string(token.pos));
+				throw SyntaxError("Expected operand or '(' at position " + std::to_string(token.pos));
 			}
 			break;
 		}
@@ -47,12 +47,12 @@ void SyntaxAnalyzer::validate(const Vector<Token>& tokens) {
 			case TokenClass::RIGHT_PAREN:
 				--parenDepth;
 				if (parenDepth < 0) {
-					throw SyntaxError("Несбалансированная скобка ')' в позиции " + std::to_string(token.pos));
+					throw SyntaxError("Unbalanced parenthesis ')' at position " + std::to_string(token.pos));
 				}
 				state = State::AFTER_RIGHT_PAREN;
 				break;
 			default:
-				throw SyntaxError("Ожидался оператор, ')' или конец выражения в позиции " + std::to_string(token.pos));
+				throw SyntaxError("Expected operator, ')' or end of expression at position " + std::to_string(token.pos));
 			}
 			break;
 		}
@@ -66,7 +66,7 @@ void SyntaxAnalyzer::validate(const Vector<Token>& tokens) {
 				state = State::AFTER_LEFT_PAREN;
 				break;
 			default:
-				throw SyntaxError("Ожидался операнд или '(' в позиции " + std::to_string(token.pos));
+				throw SyntaxError("Expected operand or '(' at position " + std::to_string(token.pos));
 			}
 			break;
 		}
@@ -80,7 +80,7 @@ void SyntaxAnalyzer::validate(const Vector<Token>& tokens) {
 				state = State::AFTER_LEFT_PAREN;
 				break;
 			default:
-				throw SyntaxError("Ожидался операнд или '(' в позиции " + std::to_string(token.pos));
+				throw SyntaxError("Expected operand or '(' at position " + std::to_string(token.pos));
 			}
 			break;
 		}
@@ -92,12 +92,12 @@ void SyntaxAnalyzer::validate(const Vector<Token>& tokens) {
 			case TokenClass::RIGHT_PAREN:
 				--parenDepth;
 				if (parenDepth < 0) {
-					throw SyntaxError("Несбалансированная скобка ')' в позиции " + std::to_string(token.pos));
+					throw SyntaxError("Unbalanced parenthesis ')' at position " + std::to_string(token.pos));
 				}
 				state = State::AFTER_RIGHT_PAREN;
 				break;
 			default:
-				throw SyntaxError("Ожидался оператор, ')' или конец выражения в позиции " + std::to_string(token.pos));
+				throw SyntaxError("Expected operator, ')' or end of expression at position " + std::to_string(token.pos));
 			}
 			break;
 		}
@@ -105,10 +105,10 @@ void SyntaxAnalyzer::validate(const Vector<Token>& tokens) {
 	}
 
 	if (parenDepth != 0) {
-		throw SyntaxError("Несбалансированные скобки");
+		throw SyntaxError("Unbalanced parentheses");
 	}
 
 	if (state == State::AFTER_OPERATOR) {
-		throw SyntaxError("Неожиданный конец выражения");
+		throw SyntaxError("Unexpected end of expression");
 	}
 }

@@ -111,7 +111,7 @@ Vector<Token> LexicalAnalyzer::tokenize(const std::string& expression) {
 			case SymbolClass::END:
 				return tokens;
 			case SymbolClass::INVALID:
-				throw LexicalError("Неизвестный символ '" + std::string(1, ch) + "' в позиции " + std::to_string(i));
+				throw LexicalError("Unknown character '" + std::string(1, ch) + "' at position " + std::to_string(i));
 			}
 			break;
 		}
@@ -136,7 +136,7 @@ Vector<Token> LexicalAnalyzer::tokenize(const std::string& expression) {
 				// не продвигаем i: символ будет обработан в START на следующем шаге
 				break;
 			case SymbolClass::INVALID:
-				throw LexicalError("Недопустимый символ '" + std::string(1, ch) +"' после цифры в позиции " + std::to_string(i));
+				throw LexicalError("Invalid character '" + std::string(1, ch) + "' after digit at position " + std::to_string(i));
 			}
 			break;
 		}
@@ -149,7 +149,7 @@ Vector<Token> LexicalAnalyzer::tokenize(const std::string& expression) {
 				break;
 			default:
 				// точка без дробных цифр, вторая точка или конец после точки
-				throw LexicalError("Ожидалась цифра после десятичного разделителя, позиция " + std::to_string(startPos));
+				throw LexicalError("Expected digit after decimal separator, position " + std::to_string(startPos));
 			}
 			break;
 		}
@@ -168,9 +168,9 @@ Vector<Token> LexicalAnalyzer::tokenize(const std::string& expression) {
 				state = State::START;
 				break;
 			case SymbolClass::DOT:
-				throw LexicalError("Второй десятичный разделитель в числе, позиция " + std::to_string(i));
+				throw LexicalError("Second decimal separator in number, position " + std::to_string(i));
 			case SymbolClass::INVALID:
-				throw LexicalError("Недопустимый символ '" + std::string(1, ch) +"' в дробной части числа, позиция " + std::to_string(i));
+				throw LexicalError("Invalid character '" + std::string(1, ch) + "' in fractional part of number, position " + std::to_string(i));
 			}
 			break;
 		}

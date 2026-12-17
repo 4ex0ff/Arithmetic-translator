@@ -5,12 +5,12 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_library(translator_core STATIC
-    src/TokenType.cpp
     src/LexicalAnalyzer.cpp
     src/SyntaxAnalyzer.cpp
     src/PostfixConverter.cpp
     src/Evaluator.cpp
     src/Translator.cpp
+    src/main.cpp
     include/vector.hpp
     include/stack.hpp
     include/TokenType.hpp
