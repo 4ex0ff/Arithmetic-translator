@@ -1,7 +1,7 @@
 #ifndef __Stack_H__
 #define __Stack_H__
 
-#include "vector.h"
+#include "vector.hpp"
 
 template <typename T>
 class Stack {
